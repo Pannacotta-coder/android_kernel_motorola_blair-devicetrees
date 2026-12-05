@@ -27,14 +27,18 @@ ifneq ($(CONFIG_ARCH_QTI_VM), y)
 # produces from blair-mtp.dts.
 BLAIR_BASE_DTB += blair-moto-fogos-base.dtb
 BLAIR_MTP_DTB += blair-mtp.dtb
+# Phase 1: Motorola production base decompiled from the stock vendor_boot.
+# The board overlay stays the stock dtbo partition (board-id <0x43 0x9000>),
+# so malmo does not need a source overlay here yet.
+BLAIR_STOCK_BASE_DTB += blair-moto-base.dtb
 
 BLAIR_BOARDS += \
 		blair-fogos-evt-overlay.dtbo \
 		blair-fogos-dvt1-overlay.dtbo
 
-blair-dtb-$(CONFIG_ARCH_BLAIR) += \
+blair-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_STOCK_BASE_DTB) \
 	$(call add-overlays, $(BLAIR_BOARDS),$(BLAIR_BASE_DTB))
-blair-overlays-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_BOARDS) $(BLAIR_BASE_DTB) $(BLAIR_MTP_DTB)
+blair-overlays-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_BOARDS) $(BLAIR_BASE_DTB) $(BLAIR_MTP_DTB) $(BLAIR_STOCK_BASE_DTB)
 
 dtb-y += $(blair-dtb-y) $(blair-overlays-dtb-y)
 
@@ -43,6 +47,7 @@ dtb-y += $(blair-dtb-y) $(blair-overlays-dtb-y)
 # 6.12's scripts/Makefile.lib adds -@ to it automatically; blair-mtp has no
 # overlay in this tree and needs the flag explicitly.
 DTC_FLAGS_blair-mtp := -@
+DTC_FLAGS_blair-moto-base := -@
 
 endif
 

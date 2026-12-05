@@ -1,13 +1,10 @@
 _platform_map = {
     "blair": {
         "dtb_list": [
-            # keep sorted
-            # Base that matches the phone's root compatible
-            # ("qcom,blair-mtp", see live DT of malmo).
-            {"name": "blair-mtp.dtb"},
-            # Board base for the fogos/malmo variants: the 6.1 tree builds the
-            # blair-fogos-*-overlay.dtbo overlays on top of this one.
-            {"name": "blair-moto-fogos-base.dtb"},
+            # Phase 1: Motorola production base (decompiled from the stock
+            # vendor_boot).  malmo keeps the stock dtbo partition, so no
+            # source board overlay is needed to boot.
+            {"name": "blair-moto-base.dtb"},
         ],
         "dtbo_list": [
             # keep sorted
