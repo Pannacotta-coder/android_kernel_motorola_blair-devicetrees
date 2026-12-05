@@ -15,6 +15,37 @@ _platform_map = {
             {"name": "blair-fogos-evt-overlay.dtbo"},
         ],
     },
+    # The 6.12 SoC tree (unified/BUILD.bazel) defines every LA target eagerly,
+    # and each define_*() calls get_dtb_list() at *load* time, so this map has
+    # to answer for all of them even though this repo only ships blair DTs.
+    # These placeholders keep the SoC BUILD.bazel loading; their DTBs live in
+    # the corresponding *-devicetrees repos, which this tree does not vend.
+    # Keep sorted.
+    "autogvm": {"dtb_list": [], "dtbo_list": []},
+    "bengal": {"dtb_list": [], "dtbo_list": []},
+    "canoe": {"dtb_list": [], "dtbo_list": []},
+    "canoe-oemvm": {"dtb_list": [], "dtbo_list": []},
+    "canoe-tuivm": {"dtb_list": [], "dtbo_list": []},
+    "glymur": {"dtb_list": [], "dtbo_list": []},
+    "hamoa": {"dtb_list": [], "dtbo_list": []},
+    "hamoa_la": {"dtb_list": [], "dtbo_list": []},
+    "lahaina": {"dtb_list": [], "dtbo_list": []},
+    "malabar": {"dtb_list": [], "dtbo_list": []},
+    "malabar-oemvm": {"dtb_list": [], "dtbo_list": []},
+    "malabar-tuivm": {"dtb_list": [], "dtbo_list": []},
+    "monaco": {"dtb_list": [], "dtbo_list": []},
+    "seraph": {"dtb_list": [], "dtbo_list": []},
+    "seraph-tuivm": {"dtb_list": [], "dtbo_list": []},
+    "shikra": {"dtb_list": [], "dtbo_list": []},
+    "shikra-oemvm": {"dtb_list": [], "dtbo_list": []},
+    "shikra-tuivm": {"dtb_list": [], "dtbo_list": []},
+    "shikra_auto": {"dtb_list": [], "dtbo_list": []},
+    "shikra_tiny": {"dtb_list": [], "dtbo_list": []},
+    "sun": {"dtb_list": [], "dtbo_list": []},
+    "sun-oemvm": {"dtb_list": [], "dtbo_list": []},
+    "sun-tuivm": {"dtb_list": [], "dtbo_list": []},
+    "vienna": {"dtb_list": [], "dtbo_list": []},
+    "waipio": {"dtb_list": [], "dtbo_list": []},
 }
 
 def _get_dtb_lists(target, dt_overlay_supported):
