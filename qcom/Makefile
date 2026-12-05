@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: GPL-2.0
+
+# add-overlay defines the target with following naming convention:
+# <base>-<board>-dtbs = base.dtb board.dtbo
+#
+# Combined dtb target is also generated using the fdt_overlay tool.
+# dtb-y += <base>-<board>.dtb
+
+add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o)-dtbs = $b $o) $(basename $b)-$(basename $o).dtb))
+
+# The dt-bindings used by the DTs are shipped in include/ (see README.md).
+# KBUILD_DTC_INCLUDE is appended to DTC_INCLUDE by scripts/Makefile.lib
+# (ANDROID patch present in the 6.12 ACK tree).
+KBUILD_DTC_INCLUDE := $(src)/../include $(KBUILD_DTC_INCLUDE)
+
+# blair-dtb-y is the list of DTBs to install for a non-overlay build.
+# blair-overlays-dtb-y is the list of DTBs and DTBOs to install for an
+# overlay build (see DTB_TYPES in scripts/Makefile.dtbinst).
+
+ifneq ($(CONFIG_ARCH_QTI_VM), y)
+
+# Motorola malmo (Moto G85 5G, SM6375/blair).
+#
+# The fogos board DTBOs sit on top of the fogos board base from the msm-6.1
+# LineageOS tree. blair-mtp.dtb is kept as well: the live DT of the phone
+# reports "qcom,blair-mtp" as its first compatible, which is what the 6.1 tree
+# produces from blair-mtp.dts.
+BLAIR_BASE_DTB += blair-moto-fogos-base.dtb
+BLAIR_MTP_DTB += blair-mtp.dtb
+
+BLAIR_BOARDS += \
+		blair-fogos-evt-overlay.dtbo \
+		blair-fogos-dvt1-overlay.dtbo
+
+blair-dtb-$(CONFIG_ARCH_BLAIR) += \
+	$(call add-overlays, $(BLAIR_BOARDS),$(BLAIR_BASE_DTB))
+blair-overlays-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_BOARDS) $(BLAIR_BASE_DTB) $(BLAIR_MTP_DTB)
+
+dtb-y += $(blair-dtb-y) $(blair-overlays-dtb-y)
+
+# Every base DTB needs __symbols__ so the bootloader/fdtoverlay can apply the
+# board overlays on top of it. The fogos base is listed in a -dtbs tuple, so
+# 6.12's scripts/Makefile.lib adds -@ to it automatically; blair-mtp has no
+# overlay in this tree and needs the flag explicitly.
+DTC_FLAGS_blair-mtp := -@
+
+endif
+
+always-y        := $(dtb-y) $(dtbo-y)
+clean-files     := *.dtb *.dtbo

@@ -1,0 +1,12 @@
+# Standalone validation products (tools/build-dtb.sh)
+out/
+
+# Build products of the in-tree devicetree build
+*.dtb
+*.dtbo
+*.dtb.cmd
+*.dtbo.cmd
+.*.cmd
+*.tmp
+dtbs-list
+.dtbs-list.cmd

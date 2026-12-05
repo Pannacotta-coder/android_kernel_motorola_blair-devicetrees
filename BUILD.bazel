@@ -1,0 +1,34 @@
+load("//build/kernel/kleaf:kernel.bzl", "kernel_dtstree")
+
+exports_files(glob(["qcom/*.config"]))
+
+# Devicetrees for the blair (SM6375) family, consumed by the blair target of
+# the qcom 6.12 SoC tree (see kleaf-scripts/targets/blair.bzl there).
+#
+# The dt-bindings needed by these DTs are shipped under include/ because the
+# 6.12 kernel does not carry dt-bindings/interconnect/qcom,holi.h, which
+# blair.dtsi keeps on purpose (see README.md).
+kernel_dtstree(
+    name = "msm_dt",
+    srcs = glob(
+        [
+            "Makefile",
+            "qcom/Makefile",
+            "qcom/**/*.dtsi",
+            "qcom/**/*.dts",
+            "qcom/**/*.dtso",
+            "qcom/**/Makefile",
+            "bindings/**/*",
+            "include/**/*",
+        ],
+        exclude = [
+            "**/.*",
+            "**/.*/**",
+            "**/*.bazel",
+            "**/*.bzl",
+        ],
+    ) + [
+        "//common:kernel_aarch64_sources",
+    ],
+    visibility = ["//visibility:public"],
+)
