@@ -25,6 +25,44 @@
 #include "moto_therm_sys_temp.dtsi"
 #include "blair-fogos-fmr-overlay.dtsi"
 
+/*
+ * Compatibles de SoC de la placa fogos (SM6375/blair).
+ *
+ * El blair.dtsi importado del arbol 6.1 de LineageOS ya trae el renombrado
+ * holi->blair, pero ese dtsi esta compartido con el resto de placas del arbol
+ * vendor. Se repite a nivel de overlay de placa para que el DTBO de fogos no
+ * dependa de que el dtsi de origen mantenga el renombrado y para que el DT
+ * resultante declare los mismos compatibles que el DTB stock de malmo. Los
+ * drivers de 6.12 (qcom-mpm, icc-blair, clk-blair) solo casan con "blair".
+ */
+&wakegic {
+	compatible = "qcom,mpm-blair", "qcom,mpm";
+};
+
+&clk_virt {
+	compatible = "qcom,blair-clk_virt";
+};
+
+&mmnrt_virt {
+	compatible = "qcom,blair-mmnrt_virt";
+};
+
+&mmrt_virt {
+	compatible = "qcom,blair-mmrt_virt";
+};
+
+&system_noc {
+	compatible = "qcom,blair-system_noc";
+};
+
+&config_noc {
+	compatible = "qcom,blair-config_noc";
+};
+
+&bimc {
+	compatible = "qcom,blair-bimc";
+};
+
 &wcd937x_codec {
 	cdc-vdd-rxtx-supply = <&L9A>;
 	cdc-vddpx-supply = <&L9A>;

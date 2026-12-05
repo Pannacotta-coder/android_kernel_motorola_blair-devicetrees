@@ -46,6 +46,9 @@ build() {
 
 build blair-moto-fogos-base.dts  "$OUT/blair-moto-fogos-base.dtb"
 build blair-mtp.dts              "$OUT/blair-mtp.dtb"
+# Stock Motorola base (decompiled from the vendor_boot of MMI-W1UOS36H.35-39-7).
+# The malmo board layer (board-id 0x43/0x9000) lives in the stock DTBO partition.
+build blair-moto-base.dts        "$OUT/blair-moto-base.dtb"
 build blair-fogos-evt-overlay.dts   "$OUT/blair-fogos-evt-overlay.dtbo"
 build blair-fogos-dvt1-overlay.dts  "$OUT/blair-fogos-dvt1-overlay.dtbo"
 
