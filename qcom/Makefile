@@ -9,9 +9,9 @@
 add-overlays = $(foreach o,$1,$(foreach b,$2,$(eval $(basename $b)-$(basename $o)-dtbs = $b $o) $(basename $b)-$(basename $o).dtb))
 
 # The dt-bindings used by the DTs are shipped in include/ (see README.md).
-# KBUILD_DTC_INCLUDE is appended to DTC_INCLUDE by scripts/Makefile.lib
-# (ANDROID patch present in the 6.12 ACK tree).
-KBUILD_DTC_INCLUDE := $(src)/../include $(KBUILD_DTC_INCLUDE)
+# The DT bindings live in $(src)/../include.  The 6.12 ACK tree has no
+# KBUILD_DTC_INCLUDE hook in scripts/Makefile.lib, so append to DTC_INCLUDE.
+DTC_INCLUDE += $(src)/../include
 
 # blair-dtb-y is the list of DTBs to install for a non-overlay build.
 # blair-overlays-dtb-y is the list of DTBs and DTBOs to install for an
@@ -36,11 +36,12 @@ BLAIR_BOARDS += \
 		blair-fogos-evt-overlay.dtbo \
 		blair-fogos-dvt1-overlay.dtbo
 
-blair-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_STOCK_BASE_DTB) \
-	$(call add-overlays, $(BLAIR_BOARDS),$(BLAIR_BASE_DTB))
-blair-overlays-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_BOARDS) $(BLAIR_BASE_DTB) $(BLAIR_MTP_DTB) $(BLAIR_STOCK_BASE_DTB)
+# Phase 1: only the Motorola production base is built.  The fogos/mtp bases and
+# overlays stay in the tree as source reference, but 6.12 derives .dtbo only from
+# .dtso (the 6.1 overlays here are .dts) and they are not on the boot path yet.
+blair-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_STOCK_BASE_DTB)
 
-dtb-y += $(blair-dtb-y) $(blair-overlays-dtb-y)
+dtb-y += $(blair-dtb-y)
 
 # Every base DTB needs __symbols__ so the bootloader/fdtoverlay can apply the
 # board overlays on top of it. The fogos base is listed in a -dtbs tuple, so
