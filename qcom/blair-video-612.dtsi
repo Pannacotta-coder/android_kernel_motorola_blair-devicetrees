@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Video (msm_video.ko, 6.12 video-driver, ar50lt/blair platform) on the
+ * Motorola blair base.
+ *
+ * - The 6.12 driver takes clocks by name from its platform table
+ *   (blair_clk_table) and fails the probe if any is missing: it needs
+ *   "video_clk_src" (GCC_VIDEO_VENUS_CLK_SRC = 185 = 0xb9) as the scaling
+ *   clock, which the 6.1 node does not list.
+ * - Context banks are matched by "qcom,vidc,cb-*" (msm_vidc_probe.c);
+ *   the 6.1 "qcom,msm-vidc,context-bank" has no 6.12 match.
+ *   SIDs, VMIDs and qcom,iommu-dma-addr-pool stay as in stock: the pools
+ *   are read by qcom-iommu-util and must match blair_context_bank_table.
+ */
+
+&msm_vidc {
+	clocks = <&gcc 0xba>, <&gcc 0xb4>, <&gcc 0xb8>, <&gcc 0xb2>,
+		 <&gcc 0xb7>, <&gcc 0xb9>;
+	clock-names = "core_clk", "bus_clk", "core0_clk", "core0_bus_clk",
+		      "throttle_clk", "video_clk_src";
+
+	non_secure_cb {
+		compatible = "qcom,vidc,cb-ns";
+	};
+
+	secure_bitstream_cb {
+		compatible = "qcom,vidc,cb-sec-bitstream";
+	};
+
+	secure_pixel_cb {
+		compatible = "qcom,vidc,cb-sec-pxl";
+	};
+
+	secure_non_pixel_cb {
+		compatible = "qcom,vidc,cb-sec-non-pxl";
+	};
+};

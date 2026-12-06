@@ -2572,10 +2572,11 @@
 
 	ufshc_mem: ufshc@4804000 {
 		compatible = "qcom,ufshc";
+		/* 6.12 ICE driver: a single "ice" region, HWKM at ice + 0x8000 */
 		reg = <0x4804000 0x3000>,
-		      <0x4808000 0x8000>,
-		      <0x4810000 0x9000>;
-		reg-names = "ufs_mem", "ufs_ice", "ufs_ice_hwkm";
+		      <0x4808000 0x11000>;
+		reg-names = "ufs_mem", "ice";
+		qcom,ice-use-hwkm;
 		interrupts = <GIC_SPI 356 IRQ_TYPE_LEVEL_HIGH>;
 		phys = <&ufsphy_mem>;
 		phy-names = "ufsphy";
@@ -3884,3 +3885,6 @@
 };
 
 #include "msm-rdbg.dtsi"
+
+/* 6.12 video: context banks for msm_video.ko (proposal 015) */
+#include "blair-video-612.dtsi"
