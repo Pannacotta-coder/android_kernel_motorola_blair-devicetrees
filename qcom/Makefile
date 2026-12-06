@@ -28,8 +28,9 @@ ifneq ($(CONFIG_ARCH_QTI_VM), y)
 BLAIR_BASE_DTB += blair-moto-fogos-base.dtb
 BLAIR_MTP_DTB += blair-mtp.dtb
 # Phase 1: Motorola production base decompiled from the stock vendor_boot.
-# The board overlay stays the stock dtbo partition (board-id <0x43 0x9000>),
-# so malmo does not need a source overlay here yet.
+# The board overlay (blair-malmo-overlay.dtbo, board-id <0x43 0x9000>) is the
+# stock dtbo decompiled plus the 6.12 changes (PON), and replaces the stock
+# dtbo partition.
 BLAIR_STOCK_BASE_DTB += blair-moto-base.dtb
 
 BLAIR_BOARDS += \
@@ -43,14 +44,23 @@ blair-dtb-$(CONFIG_ARCH_BLAIR) += $(BLAIR_STOCK_BASE_DTB)
 
 dtb-y += $(blair-dtb-y)
 
+# Motorola malmo board overlay (board-id <0x43 0x9000>): stock dtbo as source
+# plus the 6.12 changes (PON).  Built into dtbo.img by kleaf.
+dtbo-$(CONFIG_ARCH_BLAIR) += blair-malmo-overlay.dtbo
+
 # Every base DTB needs __symbols__ so the bootloader/fdtoverlay can apply the
 # board overlays on top of it. The fogos base is listed in a -dtbs tuple, so
 # 6.12's scripts/Makefile.lib adds -@ to it automatically; blair-mtp has no
 # overlay in this tree and needs the flag explicitly.
 DTC_FLAGS_blair-mtp := -@
 DTC_FLAGS_blair-moto-base := -@
+# The overlay itself needs __symbols__/fixups: it targets &spmi_bus and the
+# labels of the base (see the comments at the top of the .dts).
+DTC_FLAGS_blair-malmo-overlay := -@
 
 endif
 
+# dtbo-y is built from `dtbs` through scripts/Makefile.dtbs' %.dtbo: %.dtso
+# rule (Makefile.lib adds $(obj)/ to every always-y entry).
 always-y        := $(dtb-y) $(dtbo-y)
 clean-files     := *.dtb *.dtbo

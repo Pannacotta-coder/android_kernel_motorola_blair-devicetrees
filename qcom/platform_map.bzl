@@ -2,11 +2,14 @@ _platform_map = {
     "blair": {
         "dtb_list": [
             # Phase 1: Motorola production base (decompiled from the stock
-            # vendor_boot).  malmo keeps the stock dtbo partition, so no
-            # source board overlay is needed to boot.
+            # vendor_boot).  The stock dtbo partition stays for the first
+            # boots; blair-malmo-overlay.dtbo carries the 6.12 PON change.
             {"name": "blair-moto-base.dtb"},
         ],
         "dtbo_list": [
+            # Motorola malmo board overlay: stock dtbo as source plus the 6.12
+            # changes (PON).  Built by kleaf and packaged into dtbo.img.
+            {"name": "blair-malmo-overlay.dtbo"},
             # keep sorted
             {"name": "blair-fogos-dvt1-overlay.dtbo"},
             {"name": "blair-fogos-evt-overlay.dtbo"},

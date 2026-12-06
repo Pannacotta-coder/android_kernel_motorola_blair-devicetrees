@@ -1,0 +1,6 @@
+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+//
+// 6.12 kbuild derives .dtbo only from .dtso sources (scripts/Makefile.dtbs),
+// unlike 6.1 which accepted .dts.  Keep the generated source of record in
+// blair-malmo-overlay.dts and build it through this one-line wrapper.
+#include "blair-malmo-overlay.dts"
