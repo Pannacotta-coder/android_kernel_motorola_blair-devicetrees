@@ -13765,3 +13765,4 @@
 /* 6.12 fastrpc / video: board-independent SoC nodes (proposals 014 and 015) */
 #include "blair-fastrpc.dtsi"
 #include "blair-video-612.dtsi"
+#include "blair-camera-612.dtsi"

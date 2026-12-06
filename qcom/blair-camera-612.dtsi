@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Camera nodes on the 6.12 camera-kernel for blair.
+ *
+ * TFE test-pattern generators: the 6.1 driver was
+ * cam_isp/isp_hw_mgr/isp_hw/top_tpg ("qcom,tpg101"), used only by the TFE
+ * hw manager for test patterns.  The 6.12 camera-kernel has neither that
+ * driver nor TPG support in cam_tfe_hw_mgr.c, and its "qcom,cam-tpg101"
+ * (cam_sensor_module/cam_tpg) is a different block wired to the IFE/CSID
+ * path, so renaming the compatible would bind the wrong driver to this
+ * hardware.  Nothing references these nodes; keep them out of the way.
+ */
+
+&cam_tfe_tpg0 {
+	status = "disabled";
+};
+
+&cam_tfe_tpg1 {
+	status = "disabled";
+};

@@ -1087,6 +1087,13 @@
 				qcom,power-on@800 {
 					compatible = "qcom,qpnp-power-on";
 					reg = <0x800>;
+					/*
+					 * 6.12: no qpnp-power-on driver.  This PON has no keys,
+					 * no reset or reboot-mode properties; in 6.1 it only
+					 * logged the pm7250b power-on reason.  Keys live on
+					 * pm6125_pon (qcom,pm8998-pon).
+					 */
+					status = "disabled";
 				};
 
 				pm7250b_charger: qcom,qpnp-smb5 {
